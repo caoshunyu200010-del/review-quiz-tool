@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>复习题答题工具</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div>
+            <h1>复习题答题工具</h1>
+            <p id="total-count">题库加载中</p>
+          </div>
+        </div>
+
+        <section class="panel">
+          <h2>范围</h2>
+          <label class="field">
+            <span>科目</span>
+            <select id="subject-filter"></select>
+          </label>
+          <label class="field">
+            <span>题型</span>
+            <select id="section-filter"></select>
+          </label>
+          <div class="segmented" role="group" aria-label="练习模式">
+            <button id="mode-order" class="active" type="button">顺序</button>
+            <button id="mode-random" type="button">随机</button>
+            <button id="mode-wrong" type="button">错题</button>
+          </div>
+        </section>
+
+        <section class="panel stats-grid">
+          <div>
+            <span>已答</span>
+            <strong id="answered-count">0</strong>
+          </div>
+          <div>
+            <span>正确</span>
+            <strong id="correct-count">0</strong>
+          </div>
+          <div>
+            <span>错题</span>
+            <strong id="wrong-count">0</strong>
+          </div>
+          <div>
+            <span>正确率</span>
+            <strong id="accuracy-count">0%</strong>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>操作</h2>
+          <div class="button-grid">
+            <button id="restart-btn" class="secondary" type="button">重开本组</button>
+            <button id="clear-btn" class="secondary" type="button">清空记录</button>
+          </div>
+        </section>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <div id="crumb" class="crumb">请选择练习范围</div>
+            <div id="progress-text" class="progress-text">0 / 0</div>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div id="progress-fill"></div>
+          </div>
+        </header>
+
+        <section id="question-card" class="question-card">
+          <div class="question-meta">
+            <span id="question-type">题型</span>
+            <span id="question-number">第 0 题</span>
+          </div>
+          <h2 id="question-title">题目加载中</h2>
+          <div id="options" class="options"></div>
+          <label id="text-answer-wrap" class="text-answer-wrap">
+            <span>你的答案</span>
+            <textarea id="text-answer" rows="4" placeholder="在这里写下你的答案，提交后对照参考答案。"></textarea>
+          </label>
+          <div class="actions">
+            <button id="submit-btn" class="primary" type="button">提交</button>
+            <button id="show-btn" class="secondary" type="button">看答案</button>
+            <button id="prev-btn" class="icon-button" type="button" aria-label="上一题">←</button>
+            <button id="next-btn" class="icon-button" type="button" aria-label="下一题">→</button>
+          </div>
+          <div id="feedback" class="feedback" hidden></div>
+        </section>
+
+        <section class="review-panel">
+          <div class="review-header">
+            <h2>题目列表</h2>
+            <div class="list-filter">
+              <button id="list-all" class="active" type="button">全部</button>
+              <button id="list-unanswered" type="button">未答</button>
+              <button id="list-wrong" type="button">错题</button>
+            </div>
+          </div>
+          <div id="question-list" class="question-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./quiz-data.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
